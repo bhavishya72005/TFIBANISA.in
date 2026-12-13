@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #f3ddb5;
+  --color-poster-red: #b8322a;
+  --color-maroon: #4a0d0d;
+  --color-off-white: #fff8ec;
+  --color-success-green: #2e9e5b;
+  --color-error-red: #e04545;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-maroon);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Bebas Neue', 'Anton', Impact, sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  /* Accessible focus ring for keyboard navigation */
+  :focus-visible {
+    outline: 3px solid var(--color-poster-red);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle vintage paper grain overlay drawn purely via SVG filter */
+.vintage-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.09'/%3E%3C/svg%3E");
+}
+
+/* Hero sunburst pattern matching retro Telugu poster rays */
+.sunburst-bg {
+  background: repeating-conic-gradient(
+    from 0deg,
+    #b8322a 0deg 9deg,
+    #f3ddb5 9deg 18deg
+  );
+}
+
+@keyframes slow-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes hero-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rays-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes wrong-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-sunburst {
+  animation: rays-fade 0.8s ease-out forwards, slow-spin 90s linear infinite;
+}
+
+.animate-hero-enter {
+  animation: hero-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-shake {
+  animation: wrong-shake 0.38s ease-in-out;
+}
+
+/* Retro poster chunky button */
+.btn-poster {
+  @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl border-[3px] border-maroon font-display text-xl tracking-wider uppercase transition-transform duration-100 select-none shadow-poster active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-poster-red {
+  @apply btn-poster bg-poster-red text-off-white hover:bg-[#a32922];
+}
+
+.btn-poster-cream {
+  @apply btn-poster bg-cream text-maroon hover:bg-off-white;
+}
+
+.btn-poster-maroon {
+  @apply btn-poster bg-maroon text-cream hover:bg-[#5e1414];
+}
+
+/* Film strip perforated edge decoration */
+.film-strip-edge {
+  background-image: linear-gradient(
+    to right,
+    #4a0d0d 0%,
+    #4a0d0d 35%,
+    #f3ddb5 35%,
+    #f3ddb5 65%,
+    #4a0d0d 65%,
+    #4a0d0d 100%
+  );
+  background-size: 24px 100%;
+}
+
+/* White text with thick dark outline for tagline */
+.tagline-outline {
+  text-shadow:
+    -2px -2px 0 #4a0d0d,
+    2px -2px 0 #4a0d0d,
+    -2px 2px 0 #4a0d0d,
+    2px 2px 0 #4a0d0d,
+    0 3px 0 #4a0d0d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-sunburst,
+  .animate-hero-enter,
+  .animate-shake {
+    animation: none !important;
+  }
+
+  .animate-sunburst {
+    transform: translate(-50%, -50%) !important;
+  }
+}

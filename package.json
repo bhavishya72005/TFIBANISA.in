@@ -1,0 +1,28 @@
+{
+  "name": "tfibanisa-in",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TFIBANISA.in - TFI BANISALA ADDA: Telugu movie guessing games",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "vitest": "^2.1.8"
+  }
+}
