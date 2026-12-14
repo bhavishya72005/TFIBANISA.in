@@ -4,7 +4,7 @@
 
 ### TFI BANISALA ADDA
 
-**Cinema Ante Banisa, Guess Cheyyi!**
+**Test your Tollywood brain across 3 mass movie games — no AI gimmicks, instant verdicts, full fan energy.!**
 
 The Telugu movie guessing game site, built for fans of Telugu cinema.
 
